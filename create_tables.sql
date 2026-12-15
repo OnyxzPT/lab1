@@ -1,9 +1,6 @@
--- ==========================================
 -- ЛАБОРАТОРНАЯ РАБОТА №1
 -- ВАРИАНТ 4
--- ==========================================
 
--- Главная таблица: Читатели
 CREATE TABLE Readers (
     reader_id SERIAL PRIMARY KEY,
     surname VARCHAR(50) NOT NULL,
@@ -15,10 +12,8 @@ CREATE TABLE Readers (
     phone VARCHAR(20) NOT NULL
 );
 
--- Зависимая таблица: Штрафы
 CREATE TABLE Fines (
-    fine_id SERIAL PRIMARY KEY,
-    reader_id INTEGER NOT NULL,
+    reader_id INTEGER PRIMARY KEY,
     return_date DATE NOT NULL,
     item_condition VARCHAR(100) NOT NULL,
     book_lost BOOLEAN NOT NULL DEFAULT FALSE,
